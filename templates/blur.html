@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Скрыть новые лица</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f0ff 0%, #e6d9ff 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .upload-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            border: 2px solid #e6d9ff;
+            text-align: center;
+        }
+
+        h1 {
+            color: #8a6fe8;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .description {
+            color: #6b4fbb;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .upload-area {
+            border: 3px dashed #e6d9ff;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+        }
+
+        .upload-area:hover {
+            border-color: #8a6fe8;
+            background: #f9f6ff;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-label {
+            display: block;
+            cursor: pointer;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #8a6fe8;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            color: #6b4fbb;
+            font-size: 1.1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            background: #8a6fe8;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background: #6b4fbb;
+        }
+
+        .btn-secondary {
+            background: #e6d9ff;
+            color: #6b4fbb;
+            margin-top: 1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background: #d9c9ff;
+        }
+
+        .lavender-note {
+            margin-top: 2rem;
+            color: #b19cd9;
+        }
+    </style>
+</head>
+<body>
+    <div class="upload-container">
+        <h1>🌫️ Скрыть новые лица</h1>
+        <p class="description">Загрузите изображение для применения эффекта размытия к лицам</p>
+
+        <form action="/blur" method="post" enctype="multipart/form-data">
+            <div class="upload-area">
+                <input type="file" id="file" name="file" accept="image/*" class="file-input" required>
+                <label for="file" class="upload-label">
+                    <div class="upload-icon">📸</div>
+                    <div class="upload-text">Нажмите для выбора файла или перетащите его сюда</div>
+                    <div class="upload-text" style="font-size: 0.9rem; margin-top: 0.5rem;">Поддерживаются JPG, PNG, GIF</div>
+                </label>
+            </div>
+
+            <button type="submit" class="btn">Загрузить и применить размытие</button>
+        </form>
+
+        <a href="/me" class="btn btn-secondary">← Вернуться в профиль</a>
+
+        <div class="lavender-note">✨ Лавандовый туман ✨</div>
+    </div>
+</body>
+</html>
